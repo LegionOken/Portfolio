@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nomonjon Solijonov — Vibe coder</title>
+<meta name="claude:search" content="Personal portfolio of Nomonjon Solijonov, a TUIT student in Tashkent who builds web projects with AI (vibe coding). The page explains what vibe coding is, includes an interactive prompt-anatomy demo, a workflow, a checklist of bugs to catch in AI-written code and a learning path. Light green and amber design with a sprout that grows on load.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2E8; --surface:#F8FAF4; --ink:#17302A; --muted:#51655C; --leaf:#3C6E4F; --seed:#D9981E; --line:#C9D4C2; --hl:#F6E2AE;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#10211C;--surface:#172C25;--ink:#E8EFE2;--muted:#A5B8AD;--leaf:#7DBB93;--seed:#F0B93E;--line:#2A4339;--hl:#4A4220;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#10211C;--surface:#172C25;--ink:#E8EFE2;--muted:#A5B8AD;--leaf:#7DBB93;--seed:#F0B93E;--line:#2A4339;--hl:#4A4220;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.65}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
+:focus-visible{outline:3px solid var(--seed);outline-offset:3px;border-radius:4px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:end;padding:4.5rem 0 3rem;border-bottom:1px solid var(--line)}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,9vw,6rem);line-height:.95;letter-spacing:-.03em;margin:0 0 1.25rem}
+.hero p{max-width:31rem;margin:0;color:var(--muted);font-size:1.2rem}
+.hero .role{font-family:var(--display);font-weight:500;font-size:1.25rem;color:var(--leaf);margin:0 0 1rem}
+.sprout{width:100%;max-width:20rem;justify-self:end;height:auto}
+.sprout .stem{fill:none;stroke:var(--leaf);stroke-width:5;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;animation:grow 2.2s cubic-bezier(.3,.7,.2,1) .3s forwards}
+.sprout .leafs{fill:var(--leaf);opacity:0;animation:show .8s ease 1.9s forwards}
+.sprout .ground{stroke:var(--line);stroke-width:3;stroke-linecap:round}
+.sprout .seed{fill:var(--seed)}
+.sprout .glow{fill:var(--seed);opacity:.18;transform-origin:100px 46px;animation:pulse 3.5s ease-in-out 2.4s infinite}
+@keyframes grow{to{stroke-dashoffset:0}}
+@keyframes show{to{opacity:1}}
+@keyframes pulse{50%{transform:scale(1.35);opacity:.1}}
+@media (prefers-reduced-motion:reduce){.sprout .stem{animation:none;stroke-dashoffset:0}.sprout .leafs{animation:none;opacity:1}.sprout .glow{animation:none}}
+section{padding:3.5rem 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.02em;line-height:1.1;margin:0 0 1rem}
+.lead{max-width:40rem;color:var(--muted);margin:0 0 1.5rem}
+.prose{max-width:40rem}.prose p{margin:0 0 1rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin-top:1.5rem}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem}
+.fact b{display:block;font-family:var(--display);font-size:1.1rem;margin-bottom:.2rem}
+.fact span{color:var(--muted);font-size:.97rem}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.25rem;max-width:44rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.tabs button{font:inherit;font-weight:600;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:.45rem 1rem;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prompt{margin:0 0 1rem;padding:1rem;background:var(--bg);border-radius:12px;font-size:1rem}
+.prompt p{margin:0 0 .35rem;padding:.2rem .5rem;border-radius:6px;transition:background .2s}
+.prompt p:last-child{margin:0}
+.prompt p.on{background:var(--hl)}
+.explain{margin:0;min-height:3.4em}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:1.8rem;color:var(--seed);line-height:1}
+.steps strong{display:block;font-family:var(--display);font-size:1.2rem;font-weight:800;margin-bottom:.15rem}
+.steps span{color:var(--muted)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;max-width:44rem}
+.checks label{display:flex;gap:.8rem;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;cursor:pointer}
+.checks input{margin-top:.3rem;accent-color:var(--leaf);width:1.1rem;height:1.1rem;flex:none}
+.checks b{display:block}.checks small{color:var(--muted);font-size:.95rem}
+.checks input:checked + span b{text-decoration:line-through;text-decoration-color:var(--seed)}
+.prog{margin:1rem 0 0;color:var(--leaf);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.col h3,.project h3{font-family:var(--display);font-weight:800;font-size:1.25rem;margin:0 0 .5rem}
+.col{border-top:3px solid var(--leaf);padding-top:.8rem}
+.col:nth-child(2){border-color:var(--seed)}.col:nth-child(3){border-color:var(--line)}
+.col ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:0;padding:0}
+.tags li{background:var(--surface);border:1px solid var(--line);padding:.4rem .95rem;border-radius:999px;font-weight:500}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.75rem;max-width:44rem}
+.project p{margin:0 0 1rem;color:var(--muted)}
+.project .tags li{background:var(--bg)}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
+@media (max-width:720px){.hero{grid-template-columns:1fr;padding-top:3rem}.sprout{justify-self:start;max-width:13rem;order:-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <p class="role">Vibe coder · Student at TUIT, Tashkent</p>
+      <h1>Nomonjon Solijonov</h1>
+      <p>I turn ideas into working web pages by building with AI, then reading, testing and fixing every result myself.</p>
+    </div>
+    <svg class="sprout" viewBox="0 0 200 240" role="img" aria-label="A sprout growing from the ground">
+      <circle class="glow" cx="100" cy="46" r="30"/>
+      <line class="ground" x1="30" y1="214" x2="170" y2="214"/>
+      <path class="stem" d="M100 214 C100 170 96 120 100 52" fill="none"/>
+      <g class="leafs"><path d="M99 130 C70 128 52 108 48 84 C76 84 96 102 99 130Z"/><path d="M101 98 C128 98 148 80 152 58 C126 58 104 74 101 98Z"/></g>
+      <circle class="seed" cx="100" cy="46" r="9"/>
+    </svg>
+  </header>
+
+  <section aria-labelledby="t1">
+    <h2 id="t1">About me</h2>
+    <div class="prose">
+      <p>I study in group PRG007 at Muhammad al-Khwarizmi Tashkent University of Information Technologies (TUIT). I learn programming by building real things with AI tools and keeping the loop short: idea, build, test, fix.</p>
+      <p>I’m applying to Seed Light as a vibe coder because I want to turn this way of working into a daily habit and learn from people who ship.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="t2">
+    <h2 id="t2">What is vibe coding?</h2>
+    <p class="lead">You describe what you want in plain language, an AI model writes the code, and you steer by running it and reacting to what you see.</p>
+    <div class="facts">
+      <div class="fact"><b>The name</b><span>Computer scientist Andrej Karpathy popularised the term “vibe coding” in early 2025.</span></div>
+      <div class="fact"><b>The upside</b><span>A working first version in minutes, so you learn by changing something real.</span></div>
+      <div class="fact"><b>The catch</b><span>AI code can look right and still be wrong. The builder is still responsible for it.</span></div>
+      <div class="fact"><b>My rule</b><span>I don’t publish anything I haven’t opened, clicked through and understood at least at a basic level.</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t3">
+    <h2 id="t3">Try it: anatomy of a good prompt</h2>
+    <p class="lead">Better results start with better instructions. Tap a part to see what it does.</p>
+    <div class="demo">
+      <div class="tabs" role="group" aria-label="Prompt parts">
+        <button type="button" data-k="goal" aria-pressed="true">Goal</button>
+        <button type="button" data-k="context" aria-pressed="false">Context</button>
+        <button type="button" data-k="limits" aria-pressed="false">Limits</button>
+        <button type="button" data-k="check" aria-pressed="false">Check</button>
+      </div>
+      <div class="prompt">
+        <p data-k="goal" class="on">Build a one-page budget tracker.</p>
+        <p data-k="context">It is for university students using phones, with no login.</p>
+        <p data-k="limits">Use one HTML file, no libraries, and support dark mode.</p>
+        <p data-k="check">Tell me how to test it and what is most likely to break.</p>
+      </div>
+      <p class="explain" id="explain" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="t4">
+    <h2 id="t4">How I work</h2>
+    <ol class="steps">
+      <li><div><strong>Write the idea down</strong><span>Who it is for, what it does, what “done” looks like. One short page.</span></div></li>
+      <li><div><strong>Build in small steps</strong><span>One feature per prompt, so I can see exactly what changed.</span></div></li>
+      <li><div><strong>Test like a user</strong><span>Phone and desktop, light and dark, empty and wrong input.</span></div></li>
+      <li><div><strong>Ask why</strong><span>When something breaks I ask the AI to explain the cause, not only to patch it.</span></div></li>
+      <li><div><strong>Publish a link</strong><span>A finished thing people can open beats a folder of drafts.</span></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="t5">
+    <h2 id="t5">My bug checklist for AI-written code</h2>
+    <p class="lead">These are common ways AI output goes wrong. I check them before I call anything finished. Tick them off.</p>
+    <ul class="checks" id="checks">
+      <li><label><input type="checkbox"><span><b>Imports and libraries that don’t exist</b><small>AI sometimes invents package names or functions.</small></span></label></li>
+      <li><label><input type="checkbox"><span><b>Silent failures</b><small>Errors that are swallowed, so the page just does nothing.</small></span></label></li>
+      <li><label><input type="checkbox"><span><b>Broken on a phone</b><small>Layouts that overflow or tap targets that are too small.</small></span></label></li>
+      <li><label><input type="checkbox"><span><b>Secrets in the code</b><small>API keys or passwords pasted into files that become public.</small></span></label></li>
+      <li><label><input type="checkbox"><span><b>Untested edge cases</b><small>Empty fields, huge numbers, double clicks, no internet.</small></span></label></li>
+    </ul>
+    <p class="prog" id="prog" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="t6">
+    <h2 id="t6">Toolbox and learning path</h2>
+    <ul class="tags" style="margin-bottom:1.75rem">
+      <li>Claude</li><li>Prompt writing</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li><li>Debugging</li>
+    </ul>
+    <div class="cols">
+      <div class="col"><h3>Now</h3><ul><li>HTML, CSS and JavaScript fundamentals</li><li>Writing clearer prompts</li><li>Reading code before shipping it</li></ul></div>
+      <div class="col"><h3>Next</h3><ul><li>Small interactive tools and games</li><li>Saving data in the browser</li><li>Version control with Git</li></ul></div>
+      <div class="col"><h3>Later</h3><ul><li>Working with APIs</li><li>Databases and logins</li><li>Team projects</li></ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t7">
+    <h2 id="t7">Project</h2>
+    <article class="project">
+      <h3>This portfolio</h3>
+      <p>Built with Claude in one HTML file. It has a sprout drawn in SVG, an interactive prompt demo, a tickable checklist, light and dark themes, and it respects reduced-motion settings.</p>
+      <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG animation</li></ul>
+    </article>
+  </section>
+
+  <footer>© 2026 Nomonjon Solijonov</footer>
+</div>
+<script>
+(function(){
+  var info={
+    goal:"Goal: say the one thing you want built, in a sentence. A vague goal gets a vague result.",
+    context:"Context: who will use it and where. Phones, students and no login change the whole design.",
+    limits:"Limits: format, tools and rules. They stop the AI from adding things you can’t maintain.",
+    check:"Check: ask how to test it. This turns the AI from a code writer into a reviewer too."
+  };
+  var btns=document.querySelectorAll('.tabs button'),lines=document.querySelectorAll('.prompt p'),ex=document.getElementById('explain');
+  function pick(k){
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});
+    lines.forEach(function(p){p.classList.toggle('on',p.dataset.k===k)});
+    ex.textContent=info[k];
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.k)})});
+  pick('goal');
+  var boxes=document.querySelectorAll('#checks input'),prog=document.getElementById('prog');
+  function upd(){
+    var n=0;boxes.forEach(function(b){if(b.checked)n++});
+    prog.textContent=n===0?'':(n===boxes.length?'All five checked. Ready to publish.':n+' of '+boxes.length+' checked.');
+  }
+  boxes.forEach(function(b){b.addEventListener('change',upd)});
+})();
+</script>
+</body>
+</html>
